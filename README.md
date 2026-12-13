@@ -22,19 +22,21 @@ It demonstrates:
 
 ## Architecture
 
-The platform contains:
+The platform was designed and deployed with the following components:
 
-- A hub virtual network
+- A shared hub virtual network
 - Dedicated Dev, Test, and Production spoke virtual networks
 - VNet peering between the hub and spokes
 - Network security groups
 - Azure Key Vault
 - Private DNS zones
 - Centralized Log Analytics workspace
-- Azure Storage account for Terraform remote state
+- Azure Storage for Terraform remote state
 - Microsoft Entra ID application registration for GitHub Actions
 - Azure RBAC assignments for platform automation
 - Azure Policy assignments for governance and tagging
+
+The Azure environment was successfully validated and then destroyed after completion to avoid ongoing cloud charges. The repository preserves the implementation, Terraform modules, deployment workflows, and validation history.
 
 ### Resource Groups
 
@@ -64,7 +66,7 @@ The platform contains:
 6. Centralized logging and monitoring
 7. Terraform platform automation
 8. CI/CD deployment workflow
-9. Testing, validation, and documentation
+9. Testing, validation, documentation, and cleanup
 
 ## Terraform Structure
 
