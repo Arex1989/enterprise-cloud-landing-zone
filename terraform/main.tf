@@ -20,3 +20,7 @@ module "security" {
 
   virtual_network_ids = module.networking.virtual_network_ids
 }
+
+module "monitoring" {
+  source = "./modules/monitoring"
+}

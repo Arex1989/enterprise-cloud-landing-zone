@@ -48,3 +48,23 @@ output "private_dns_zone_ids" {
   description = "Resource IDs of the private DNS zones."
   value       = module.security.private_dns_zone_ids
 }
+
+output "monitoring_resource_group_id" {
+  description = "Resource ID of the monitoring resource group."
+  value       = module.monitoring.resource_group_id
+}
+
+output "log_analytics_workspace_id" {
+  description = "Resource ID of the Log Analytics workspace."
+  value       = module.monitoring.log_analytics_workspace_id
+}
+
+output "log_analytics_workspace_name" {
+  description = "Name of the Log Analytics workspace."
+  value       = module.monitoring.log_analytics_workspace_name
+}
+
+output "log_analytics_workspace_workspace_id" {
+  description = "Workspace ID used by Log Analytics integrations."
+  value       = module.monitoring.log_analytics_workspace_workspace_id
+}
