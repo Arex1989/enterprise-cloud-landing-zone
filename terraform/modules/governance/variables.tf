@@ -24,13 +24,12 @@ variable "allowed_locations" {
   ]
 }
 
-variable "subscription_id" {
-  description = "Azure subscription ID where governance policies are assigned."
+variable "subscription_scope" {
+  description = "Full Azure subscription resource scope for policy assignments."
   type        = string
-  sensitive   = true
 
   validation {
-    condition     = can(regex("^[0-9a-fA-F-]+$", var.subscription_id))
-    error_message = "subscription_id must contain a valid Azure subscription ID."
+    condition     = can(regex("^/subscriptions/[0-9a-fA-F-]+$", var.subscription_scope))
+    error_message = "subscription_scope must use the format /subscriptions/<subscription-id>."
   }
 }

@@ -25,7 +25,7 @@ resource "azurerm_role_assignment" "landing_zone_roles" {
 
     security = {
       group = "SECURITY_ADMINISTRATORS"
-      role  = "Security Administrator"
+      role  = "Security Admin"
     }
 
     application = {
