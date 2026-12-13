@@ -1,72 +1,95 @@
 # Enterprise Cloud Platform / Landing Zone
 
-A production-oriented Azure landing zone designed to provide secure, governed, scalable, and automated cloud foundations for enterprise workloads.
+A production-oriented Azure landing zone built with Terraform, Microsoft Entra ID, Azure Policy, hub-and-spoke networking, private connectivity, centralized monitoring, and GitHub Actions OIDC automation.
 
 ## Project Overview
 
-This project implements an enterprise cloud platform using Microsoft Azure and Terraform. It establishes the foundational architecture required to deploy and manage Dev, Test, and Production workloads consistently.
+This project implements a governed Azure cloud foundation for Dev, Test, and Production workloads.
 
-The platform focuses on:
+It demonstrates:
 
 - Enterprise identity and access management
-- Cloud governance and compliance
-- Hub-and-spoke networking
-- Private connectivity and security
-- Centralised monitoring and logging
-- Infrastructure as Code
-- CI/CD-based platform automation
-
-## Objectives
-
-- Design a secure and scalable Azure landing-zone architecture
-- Apply least-privilege access using Microsoft Entra ID and Azure RBAC
-- Enforce governance through Azure Policy and resource tagging
-- Separate Dev, Test, and Production environments
-- Build reusable Terraform modules
-- Implement secure and repeatable deployment workflows
-- Provide centralised monitoring and compliance visibility
-
-## Planned Architecture
-
-The platform will include:
-
-- Microsoft Entra ID
-- Azure management groups and subscriptions
+- Azure RBAC and least-privilege access
+- Governance through Azure Policy and resource tagging
 - Hub-and-spoke virtual networking
-- Azure Firewall
-- Network Security Groups
-- Private Endpoints and Private DNS
-- Azure Key Vault
-- Azure Storage
-- Log Analytics and Azure Monitor
-- Microsoft Defender for Cloud
-- Terraform
-- GitHub Actions
+- Private DNS and private connectivity foundations
+- Azure Key Vault security foundations
+- Centralized monitoring with Log Analytics
+- Terraform Infrastructure as Code
+- Remote Terraform state stored in Azure Storage
+- GitHub Actions CI/CD using workload identity federation
+- Controlled Terraform plan and apply workflows
 
-## Project Phases
+## Architecture
+
+The platform contains:
+
+- A hub virtual network
+- Dedicated Dev, Test, and Production spoke virtual networks
+- VNet peering between the hub and spokes
+- Network security groups
+- Azure Key Vault
+- Private DNS zones
+- Centralized Log Analytics workspace
+- Azure Storage account for Terraform remote state
+- Microsoft Entra ID application registration for GitHub Actions
+- Azure RBAC assignments for platform automation
+- Azure Policy assignments for governance and tagging
+
+### Resource Groups
+
+| Resource group | Purpose |
+|---|---|
+| `rg-enterprise-landing-zone-networking` | Hub-and-spoke networking resources |
+| `rg-enterprise-landing-zone-security` | Key Vault and security resources |
+| `rg-enterprise-landing-zone-monitoring` | Log Analytics and monitoring resources |
+| `rg-enterprise-landing-zone-tfstate` | Terraform remote state storage |
+
+### Virtual Networks
+
+| Virtual network | Role |
+|---|---|
+| `vnet-enterprise-hub` | Shared connectivity and platform services |
+| `vnet-enterprise-dev` | Development workloads |
+| `vnet-enterprise-test` | Test workloads |
+| `vnet-enterprise-prod` | Production workloads |
+
+## Implemented Project Phases
 
 1. Project foundation and architecture
 2. Identity and access management
 3. Governance and compliance
 4. Hub-and-spoke networking
 5. Private connectivity and platform security
-6. Centralised logging and monitoring
+6. Centralized logging and monitoring
 7. Terraform platform automation
-8. CI/CD and deployment workflow
-9. Testing, validation and documentation
+8. CI/CD deployment workflow
+9. Testing, validation, and documentation
 
-## Repository Structure
+## Terraform Structure
 
 ```text
 enterprise-cloud-landing-zone/
-├── architecture/
-├── docs/
-├── terraform/
-│   ├── environments/
-│   │   ├── dev/
-│   │   ├── test/
-│   │   └── prod/
-│   └── modules/
 ├── .github/
 │   └── workflows/
+│       ├── terraform-check.yml
+│       └── terraform-deploy.yml
+├── architecture/
+├── docs/
+├── scripts/
+│   └── terraform-check.sh
+├── terraform/
+│   ├── backend.tf
+│   ├── main.tf
+│   ├── outputs.tf
+│   ├── providers.tf
+│   ├── variables.tf
+│   ├── versions.tf
+│   └── modules/
+│       ├── governance/
+│       ├── identity/
+│       ├── monitoring/
+│       ├── networking/
+│       └── security/
+├── .gitignore
 └── README.md
