@@ -11,3 +11,9 @@ module "governance" {
 module "networking" {
   source = "./modules/networking"
 }
+
+module "security" {
+  source = "./modules/security"
+
+  virtual_network_ids = module.networking.virtual_network_ids
+}

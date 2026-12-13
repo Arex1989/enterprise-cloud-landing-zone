@@ -33,3 +33,18 @@ output "subnet_ids" {
   description = "Resource IDs of the landing-zone subnets."
   value       = module.networking.subnet_ids
 }
+
+output "key_vault_id" {
+  description = "Resource ID of the platform Key Vault."
+  value       = module.security.key_vault_id
+}
+
+output "key_vault_uri" {
+  description = "URI of the platform Key Vault."
+  value       = module.security.key_vault_uri
+}
+
+output "private_dns_zone_ids" {
+  description = "Resource IDs of the private DNS zones."
+  value       = module.security.private_dns_zone_ids
+}
