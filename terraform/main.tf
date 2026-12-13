@@ -3,3 +3,7 @@ module "identity" {
 
   group_prefix = var.group_prefix
 }
+
+module "governance" {
+  source = "./modules/governance"
+}
