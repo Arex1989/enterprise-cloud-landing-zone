@@ -18,3 +18,18 @@ output "allowed_locations_policy_id" {
   description = "ID of the allowed-locations policy definition."
   value       = module.governance.allowed_locations_policy_id
 }
+
+output "virtual_network_ids" {
+  description = "Resource IDs of the hub and spoke virtual networks."
+  value       = module.networking.virtual_network_ids
+}
+
+output "virtual_network_names" {
+  description = "Names of the hub and spoke virtual networks."
+  value       = module.networking.virtual_network_names
+}
+
+output "subnet_ids" {
+  description = "Resource IDs of the landing-zone subnets."
+  value       = module.networking.subnet_ids
+}

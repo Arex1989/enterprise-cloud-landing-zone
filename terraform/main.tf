@@ -7,3 +7,7 @@ module "identity" {
 module "governance" {
   source = "./modules/governance"
 }
+
+module "networking" {
+  source = "./modules/networking"
+}
