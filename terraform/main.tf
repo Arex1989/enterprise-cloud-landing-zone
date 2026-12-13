@@ -1,7 +1,8 @@
 module "identity" {
   source = "./modules/identity"
 
-  group_prefix = var.group_prefix
+  group_prefix       = var.group_prefix
+  subscription_scope = "/subscriptions/${var.subscription_id}"
 }
 
 module "governance" {

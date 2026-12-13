@@ -16,3 +16,13 @@ variable "groups" {
     READONLY_AUDITORS       = "Review platform configuration, activity and compliance status."
   }
 }
+
+variable "subscription_scope" {
+  description = "Azure subscription scope used for RBAC assignments."
+  type        = string
+
+  validation {
+    condition     = can(regex("^/subscriptions/[0-9a-fA-F-]+$", var.subscription_scope))
+    error_message = "subscription_scope must use the format /subscriptions/<subscription-id>."
+  }
+}
