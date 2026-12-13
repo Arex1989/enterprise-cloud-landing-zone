@@ -23,3 +23,14 @@ variable "allowed_locations" {
     "northeurope"
   ]
 }
+
+variable "subscription_id" {
+  description = "Azure subscription ID where governance policies are assigned."
+  type        = string
+  sensitive   = true
+
+  validation {
+    condition     = can(regex("^[0-9a-fA-F-]+$", var.subscription_id))
+    error_message = "subscription_id must contain a valid Azure subscription ID."
+  }
+}

@@ -7,6 +7,8 @@ module "identity" {
 
 module "governance" {
   source = "./modules/governance"
+
+  subscription_id = var.subscription_id
 }
 
 module "networking" {
